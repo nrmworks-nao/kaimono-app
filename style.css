@@ -1,3 +1,66 @@
+body {
+  font-family: sans-serif;
+  margin: 16px;
+  max-width: 480px;
+}
+
+h1 {
+  font-size: 22px;
+}
+
+h2 {
+  font-size: 18px;
+  margin-top: 24px;
+}
+
+/* 合計金額 */
+.total-box {
+  background: #e8f4ff;
+  border-radius: 8px;
+  padding: 16px;
+  font-size: 20px;
+  text-align: right;
+}
+
+#total {
+  font-size: 36px;
+  font-weight: bold;
+}
+
+/* 入力欄 */
+form {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+input,
+button,
+select {
+  font-size: 18px; /* 16px以上にすると、iPhoneで自動ズームされない */
+  padding: 12px;
+  touch-action: manipulation; /* すばやく2回タップしたときのズームを止める */
+}
+
+/* かごの中身 */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ccc;
+  padding: 8px 0;
+}
+
+.delete-button {
+  font-size: 14px;
+  padding: 6px 10px;
+}
+
 /* 買い物の記録 */
 .finish-box {
   display: grid;
@@ -51,6 +114,7 @@ td {
   padding: 12px;
   text-align: center;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 #cameraMessage {
