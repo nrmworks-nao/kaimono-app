@@ -1,0 +1,84 @@
+/* 買い物の記録 */
+.finish-box {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* 買い物の履歴 */
+details {
+  border-bottom: 1px solid #ccc;
+  padding: 8px 0;
+}
+
+summary {
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* 値段を比べる */
+select {
+  font-size: 18px;
+  padding: 12px;
+  width: 100%;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 12px;
+}
+
+th,
+td {
+  border-bottom: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+
+/* 一番安い行 */
+.cheapest {
+  background: #fff3c4;
+  font-weight: bold;
+}
+
+/* カメラで読み取る */
+.camera-button {
+  background: #eee;
+  border: 1px solid #999;
+  border-radius: 4px;
+  font-size: 18px;
+  padding: 12px;
+  text-align: center;
+  cursor: pointer;
+}
+
+#cameraMessage {
+  margin: 0;
+}
+
+.camera-box {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* 読み取った結果 */
+#priceCandidates {
+  display: grid;
+  gap: 8px;
+}
+
+/* 読み取った商品の1行（商品名・金額・ボタン） */
+.read-item {
+  display: grid;
+  grid-template-columns: 1fr 90px auto;
+  gap: 4px;
+}
+
+.read-item input,
+.read-item button {
+  font-size: 16px;
+  padding: 8px;
+  min-width: 0;
+}

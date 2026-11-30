@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>買い物シミュレーター</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>買い物シミュレーター</h1>
+
+  <!-- 合計金額の表示 -->
+  <div class="total-box">
+    <span>合計</span>
+    <span id="total">0</span>
+    <span>円</span>
+  </div>
+
+  <!-- 商品の入力欄 -->
+  <form id="itemForm">
+    <input type="text" id="itemName" placeholder="商品名" required>
+    <input type="number" id="itemPrice" placeholder="値段（税込）" min="0" inputmode="numeric" required>
+    <input type="number" id="itemCount" value="1" min="1" inputmode="numeric" required>
+    <button type="submit">かごに入れる</button>
+  </form>
+
+  <!-- カメラで読み取る -->
+  <div class="camera-box">
+    <label class="camera-button">
+      カメラで読み取る（値札・レシート）
+      <input type="file" id="priceCamera" accept="image/*" capture="environment" hidden>
+    </label>
+    <p id="cameraMessage"></p>
+    <div id="priceCandidates"></div>
+  </div>
+
+  <!-- かごの中身 -->
+  <h2>かごの中身</h2>
+  <ul id="cartList"></ul>
+
+  <!-- 買い物の記録 -->
+  <div class="finish-box">
+    <input type="text" id="storeName" placeholder="お店の名前">
+    <button type="button" id="finishButton">買い物を記録する</button>
+  </div>
+
+  <!-- 買い物の履歴 -->
+  <h2>買い物の履歴</h2>
+  <div id="historyList"></div>
+
+  <!-- 値段を比べる -->
+  <h2>値段を比べる</h2>
+  <select id="compareSelect"></select>
+  <canvas id="compareChart"></canvas>
+  <table id="compareTable"></table>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
