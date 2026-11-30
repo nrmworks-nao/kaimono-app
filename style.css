@@ -27,6 +27,37 @@ h2 {
   font-weight: bold;
 }
 
+/* 予算 */
+.budget-box {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-top: 8px;
+  padding: 8px 16px;
+}
+
+.budget-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+/* 予算を超えたとき */
+.over {
+  color: #c00;
+  font-weight: bold;
+}
+
+.budget-setting {
+  border-bottom: none;
+}
+
+.budget-setting label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+
 /* 入力欄 */
 form {
   display: grid;

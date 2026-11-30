@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>買い物シミュレーター</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=1.2.0">
 </head>
 <body>
   <h1>買い物シミュレーター</h1>
@@ -14,6 +14,30 @@
     <span>合計</span>
     <span id="total">0</span>
     <span>円</span>
+  </div>
+
+  <!-- 予算 -->
+  <div class="budget-box">
+    <div class="budget-row">
+      <span>今日</span>
+      <span id="dayBudgetText"></span>
+    </div>
+    <div class="budget-row">
+      <span>今月</span>
+      <span id="monthBudgetText"></span>
+    </div>
+    <details class="budget-setting">
+      <summary>予算を設定する</summary>
+      <form id="budgetForm">
+        <label>1日の予算（円）
+          <input type="number" id="dayBudget" min="0" inputmode="numeric">
+        </label>
+        <label>1か月の予算（円）
+          <input type="number" id="monthBudget" min="0" inputmode="numeric">
+        </label>
+        <button type="submit">予算を保存する</button>
+      </form>
+    </details>
   </div>
 
   <!-- 商品の入力欄 -->
@@ -59,6 +83,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=1.2.0"></script>
 </body>
 </html>

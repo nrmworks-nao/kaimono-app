@@ -1,14 +1,16 @@
 // アプリのバージョン（ファイルを直したら、ここの数字と日付を変える）
-const APP_VERSION = "1.1.0";
+const APP_VERSION = "1.2.0";
 const APP_UPDATED = "2026-11-30";
 
 // 保存するときの名前
 const CART_KEY = "kaimono-cart"; // かごの中身
 const HISTORY_KEY = "kaimono-history"; // 買い物の履歴
+const BUDGET_KEY = "kaimono-budget"; // 予算
 
 // 保存されたものがあれば読み込む
 let cart = loadData(CART_KEY);
 let history = loadData(HISTORY_KEY);
+let budget = loadBudget();
 
 // 画面の部品を取得する
 const form = document.getElementById("itemForm");
@@ -26,6 +28,11 @@ const compareCanvas = document.getElementById("compareChart");
 const priceCamera = document.getElementById("priceCamera");
 const cameraMessage = document.getElementById("cameraMessage");
 const priceCandidates = document.getElementById("priceCandidates");
+const budgetForm = document.getElementById("budgetForm");
+const dayBudgetInput = document.getElementById("dayBudget");
+const monthBudgetInput = document.getElementById("monthBudget");
+const dayBudgetText = document.getElementById("dayBudgetText");
+const monthBudgetText = document.getElementById("monthBudgetText");
 
 // 表示中のグラフ（まだ描いていないときは null）
 let chart = null;
@@ -42,6 +49,15 @@ function loadData(key) {
 // データを保存する
 function saveData(key, data) {
   localStorage.setItem(key, JSON.stringify(data)); // 配列を文字列にして保存
+}
+
+// 保存されている予算を読み込む（まだなければ、どちらも0円＝未設定）
+function loadBudget() {
+  const saved = localStorage.getItem(BUDGET_KEY);
+  if (saved === null) {
+    return { day: 0, month: 0 };
+  }
+  return JSON.parse(saved);
 }
 
 // 今日の日付を「2026-11-23」の形で作る
@@ -61,6 +77,65 @@ function getTotal(items) {
   });
   return total;
 }
+
+// 使った金額を計算する
+// 「2026-11-30」を渡すとその日の分、「2026-11」を渡すとその月の分を合計する
+function getSpent(datePrefix) {
+  let spent = getTotal(cart); // 今かごに入っている分も数える
+
+  history.forEach(function (record) {
+    if (record.date.startsWith(datePrefix)) {
+      spent += record.total;
+    }
+  });
+
+  return spent;
+}
+
+// 使った金額と予算を1行分表示する
+function showBudgetRow(textElement, spent, limit) {
+  textElement.classList.remove("over");
+
+  // 予算が設定されていないとき
+  if (limit === 0) {
+    textElement.textContent = spent.toLocaleString() + "円（予算は未設定）";
+    return;
+  }
+
+  const rest = limit - spent; // 残り
+
+  if (rest >= 0) {
+    textElement.textContent =
+      spent.toLocaleString() + "円 / " + limit.toLocaleString() + "円　残り " + rest.toLocaleString() + "円";
+  } else {
+    textElement.textContent =
+      spent.toLocaleString() + "円 / " + limit.toLocaleString() + "円　" + (-rest).toLocaleString() + "円オーバー";
+    textElement.classList.add("over"); // 予算を超えたら赤字にする
+  }
+}
+
+// 今日と今月の、使った金額と予算を表示する
+function showBudget() {
+  const today = getToday(); // 例「2026-11-30」
+  const thisMonth = today.slice(0, 7); // 例「2026-11」
+
+  showBudgetRow(dayBudgetText, getSpent(today), budget.day);
+  showBudgetRow(monthBudgetText, getSpent(thisMonth), budget.month);
+}
+
+// 「予算を保存する」が押されたときの処理
+budgetForm.addEventListener("submit", function (event) {
+  event.preventDefault(); // ページの再読み込みを止める
+
+  // 空のままなら0円（未設定）として扱う
+  budget = {
+    day: Number(dayBudgetInput.value),
+    month: Number(monthBudgetInput.value),
+  };
+
+  localStorage.setItem(BUDGET_KEY, JSON.stringify(budget));
+  showBudget();
+});
 
 // 「かごに入れる」が押されたときの処理
 form.addEventListener("submit", function (event) {
@@ -309,6 +384,8 @@ function showCart() {
   totalText.textContent = getTotal(cart).toLocaleString();
 
   saveData(CART_KEY, cart); // かごの中身を保存する
+
+  showBudget(); // 予算の残りも更新する
 }
 
 // 買い物の履歴を画面に表示する（新しい順）
@@ -464,6 +541,14 @@ function showCompare() {
 
     compareTable.appendChild(tr);
   });
+}
+
+// 保存されている予算を、入力欄に入れておく
+if (budget.day > 0) {
+  dayBudgetInput.value = budget.day;
+}
+if (budget.month > 0) {
+  monthBudgetInput.value = budget.month;
 }
 
 // ページを開いたときに、保存されていたデータを表示する
