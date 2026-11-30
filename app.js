@@ -1,5 +1,5 @@
 // アプリのバージョン（ファイルを直したら、ここの数字と日付を変える）
-const APP_VERSION = "1.2.0";
+const APP_VERSION = "1.3.0";
 const APP_UPDATED = "2026-11-30";
 
 // 保存するときの名前
@@ -365,7 +365,26 @@ function showCart() {
 
     const text = document.createElement("span");
     text.textContent =
-      item.name + "　" + item.price + "円 × " + item.count + " = " + subtotal + "円";
+      item.name + "　" + item.price + "円 × " + item.count + " = " + subtotal.toLocaleString() + "円";
+
+    // 個数を1つ減らすボタン（1個のときは押せない）
+    const minusButton = document.createElement("button");
+    minusButton.textContent = "−";
+    minusButton.className = "count-button";
+    minusButton.disabled = item.count <= 1;
+    minusButton.addEventListener("click", function () {
+      item.count -= 1;
+      showCart();
+    });
+
+    // 個数を1つ増やすボタン
+    const plusButton = document.createElement("button");
+    plusButton.textContent = "＋";
+    plusButton.className = "count-button";
+    plusButton.addEventListener("click", function () {
+      item.count += 1;
+      showCart();
+    });
 
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "削除";
@@ -375,8 +394,15 @@ function showCart() {
       showCart();
     });
 
+    // ボタンを横に並べる入れ物
+    const buttons = document.createElement("div");
+    buttons.className = "cart-buttons";
+    buttons.appendChild(minusButton);
+    buttons.appendChild(plusButton);
+    buttons.appendChild(deleteButton);
+
     li.appendChild(text);
-    li.appendChild(deleteButton);
+    li.appendChild(buttons);
     cartList.appendChild(li);
   });
 
