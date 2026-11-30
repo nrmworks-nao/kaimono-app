@@ -1,5 +1,5 @@
 // アプリのバージョン（ファイルを直したら、ここの数字と日付を変える）
-const APP_VERSION = "1.4.0";
+const APP_VERSION = "1.5.0";
 const APP_UPDATED = "2026-11-30";
 
 // 保存するときの名前

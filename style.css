@@ -68,6 +68,12 @@ h2 {
   padding: 16px;
   font-size: 20px;
   text-align: right;
+
+  /* 下にスクロールしても、画面の一番上に残す */
+  position: sticky;
+  top: 0;
+  z-index: 10; /* ほかの部品より手前に表示する */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
 #total {
