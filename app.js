@@ -1,3 +1,7 @@
+// アプリのバージョン（ファイルを直したら、ここの数字と日付を変える）
+const APP_VERSION = "1.1.0";
+const APP_UPDATED = "2026-11-30";
+
 // 保存するときの名前
 const CART_KEY = "kaimono-cart"; // かごの中身
 const HISTORY_KEY = "kaimono-history"; // 買い物の履歴
@@ -466,3 +470,7 @@ function showCompare() {
 showCart();
 showHistory();
 showCompareOptions();
+
+// 画面の一番下にバージョン情報を表示する
+document.getElementById("version").textContent =
+  "バージョン " + APP_VERSION + "（" + APP_UPDATED + " 更新）";
