@@ -1,11 +1,59 @@
+/* ライトモードの色 */
+:root {
+  color-scheme: light; /* 入力欄やボタンもライト用の見た目にする */
+  --bg: #ffffff; /* 背景 */
+  --text: #222222; /* 文字 */
+  --sub-text: #666666; /* 目立たせない文字 */
+  --line: #cccccc; /* 区切り線 */
+  --total-bg: #e8f4ff; /* 合計欄の背景 */
+  --button-bg: #eeeeee; /* カメラボタンの背景 */
+  --button-line: #999999; /* カメラボタンの枠 */
+  --cheapest-bg: #fff3c4; /* 一番安い行の背景 */
+  --over: #cc0000; /* 予算オーバーの文字 */
+}
+
+/* ダークモードの色 */
+html.dark {
+  color-scheme: dark; /* 入力欄やボタンもダーク用の見た目にする */
+  --bg: #1c1c1e;
+  --text: #f0f0f0;
+  --sub-text: #aaaaaa;
+  --line: #48484a;
+  --total-bg: #1f3550;
+  --button-bg: #3a3a3c;
+  --button-line: #6e6e73;
+  --cheapest-bg: #5c4a00;
+  --over: #ff6b6b;
+}
+
+html {
+  background: var(--bg);
+}
+
 body {
+  background: var(--bg);
+  color: var(--text);
   font-family: sans-serif;
   margin: 16px;
   max-width: 480px;
 }
 
+/* タイトルと切り替えボタンを左右に並べる */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
 h1 {
   font-size: 22px;
+}
+
+.theme-button {
+  flex-shrink: 0;
+  font-size: 14px;
+  padding: 8px 10px;
 }
 
 h2 {
@@ -15,7 +63,7 @@ h2 {
 
 /* 合計金額 */
 .total-box {
-  background: #e8f4ff;
+  background: var(--total-bg);
   border-radius: 8px;
   padding: 16px;
   font-size: 20px;
@@ -29,7 +77,7 @@ h2 {
 
 /* 予算 */
 .budget-box {
-  border: 1px solid #ccc;
+  border: 1px solid var(--line);
   border-radius: 8px;
   margin-top: 8px;
   padding: 8px 16px;
@@ -44,7 +92,7 @@ h2 {
 
 /* 予算を超えたとき */
 .over {
-  color: #c00;
+  color: var(--over);
   font-weight: bold;
 }
 
@@ -83,7 +131,7 @@ li {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid var(--line);
   padding: 8px 0;
 }
 
@@ -115,7 +163,7 @@ li {
 
 /* 買い物の履歴 */
 details {
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid var(--line);
   padding: 8px 0;
 }
 
@@ -139,21 +187,21 @@ table {
 
 th,
 td {
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid var(--line);
   padding: 8px;
   text-align: left;
 }
 
 /* 一番安い行 */
 .cheapest {
-  background: #fff3c4;
+  background: var(--cheapest-bg);
   font-weight: bold;
 }
 
 /* カメラで読み取る */
 .camera-button {
-  background: #eee;
-  border: 1px solid #999;
+  background: var(--button-bg);
+  border: 1px solid var(--button-line);
   border-radius: 4px;
   font-size: 18px;
   padding: 12px;
@@ -194,7 +242,7 @@ td {
 
 /* バージョン情報 */
 .version {
-  color: #666;
+  color: var(--sub-text);
   font-size: 12px;
   margin-top: 32px;
   text-align: center;

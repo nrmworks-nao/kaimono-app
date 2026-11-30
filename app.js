@@ -1,11 +1,12 @@
 // アプリのバージョン（ファイルを直したら、ここの数字と日付を変える）
-const APP_VERSION = "1.3.0";
+const APP_VERSION = "1.4.0";
 const APP_UPDATED = "2026-11-30";
 
 // 保存するときの名前
 const CART_KEY = "kaimono-cart"; // かごの中身
 const HISTORY_KEY = "kaimono-history"; // 買い物の履歴
 const BUDGET_KEY = "kaimono-budget"; // 予算
+const THEME_KEY = "kaimono-theme"; // 画面の色（light か dark）
 
 // 保存されたものがあれば読み込む
 let cart = loadData(CART_KEY);
@@ -33,6 +34,7 @@ const dayBudgetInput = document.getElementById("dayBudget");
 const monthBudgetInput = document.getElementById("monthBudget");
 const dayBudgetText = document.getElementById("dayBudgetText");
 const monthBudgetText = document.getElementById("monthBudgetText");
+const themeButton = document.getElementById("themeButton");
 
 // 表示中のグラフ（まだ描いていないときは null）
 let chart = null;
@@ -50,6 +52,31 @@ function loadData(key) {
 function saveData(key, data) {
   localStorage.setItem(key, JSON.stringify(data)); // 配列を文字列にして保存
 }
+
+// 今ダークモードかどうかを調べる
+function isDarkMode() {
+  return document.documentElement.classList.contains("dark");
+}
+
+// 画面の色を切り替える（theme は "light" か "dark"）
+function applyTheme(theme) {
+  if (theme === "dark") {
+    document.documentElement.classList.add("dark");
+    themeButton.textContent = "☀️ ライト"; // 押すとライトモードになる
+  } else {
+    document.documentElement.classList.remove("dark");
+    themeButton.textContent = "🌙 ダーク"; // 押すとダークモードになる
+  }
+}
+
+// 切り替えボタンが押されたときの処理
+themeButton.addEventListener("click", function () {
+  const nextTheme = isDarkMode() ? "light" : "dark";
+
+  localStorage.setItem(THEME_KEY, nextTheme); // 次に開いたときのために保存する
+  applyTheme(nextTheme);
+  showCompare(); // グラフの色も合わせて描き直す
+});
 
 // 保存されている予算を読み込む（まだなければ、どちらも0円＝未設定）
 function loadBudget() {
@@ -516,6 +543,10 @@ function showCompare() {
     prices.push(row.price);
   });
 
+  // グラフの文字と線の色を、今の画面の色に合わせる
+  Chart.defaults.color = isDarkMode() ? "#dddddd" : "#666666";
+  Chart.defaults.borderColor = isDarkMode() ? "#444444" : "#dddddd";
+
   // 折れ線グラフを描く
   chart = new Chart(compareCanvas, {
     type: "line",
@@ -576,6 +607,9 @@ if (budget.day > 0) {
 if (budget.month > 0) {
   monthBudgetInput.value = budget.month;
 }
+
+// 保存されている画面の色にする（保存がなければライトモード）
+applyTheme(localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light");
 
 // ページを開いたときに、保存されていたデータを表示する
 showCart();

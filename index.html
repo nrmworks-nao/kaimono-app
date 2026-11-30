@@ -4,10 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>買い物シミュレーター</title>
-  <link rel="stylesheet" href="style.css?v=1.3.0">
+  <link rel="stylesheet" href="style.css?v=1.4.0">
+  <script>
+    // 前回ダークモードを選んでいたら、画面を描く前に切り替えておく
+    try {
+      if (localStorage.getItem("kaimono-theme") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    } catch (error) {
+      // 保存場所が使えないときは、ライトモードのままにする
+    }
+  </script>
 </head>
 <body>
-  <h1>買い物シミュレーター</h1>
+  <!-- タイトルと、ライト／ダークの切り替えボタン -->
+  <header class="app-header">
+    <h1>買い物シミュレーター</h1>
+    <button type="button" id="themeButton" class="theme-button"></button>
+  </header>
 
   <!-- 合計金額の表示 -->
   <div class="total-box">
@@ -83,6 +97,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <script src="app.js?v=1.3.0"></script>
+  <script src="app.js?v=1.4.0"></script>
 </body>
 </html>
